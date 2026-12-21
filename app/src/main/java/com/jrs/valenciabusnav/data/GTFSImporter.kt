@@ -26,7 +26,6 @@ class GTFSImporter(private val context: Context) {
 
     private val db = AppDatabase.getDatabase(context)
     private val busDao = db.busDao()
-    private val syncManager = SyncManager(context)
     private val settingsManager = SettingsManager(context)
 
     // Optimizador y Filtro de Autobuses: Guardamos qué routeIds son de autobús
@@ -136,7 +135,7 @@ class GTFSImporter(private val context: Context) {
         val resources = resultObj.getJSONArray("resources")
         
         var downloadUrl: String? = null
-        var remoteLastModified: String = ""
+        var remoteLastModified = ""
 
         for (i in 0 until resources.length()) {
             val res = resources.getJSONObject(i)
@@ -205,31 +204,33 @@ class GTFSImporter(private val context: Context) {
                 }
             }
 
-            val zipFile = withContext(Dispatchers.IO) { ZipFile(tempFile) }
-            val order = listOf(
-                "agency.txt",
-                "routes.txt",
-                "trips.txt",
-                "stops.txt",
-                "stop_times.txt",
-                "shapes.txt"
-            )
+            withContext(Dispatchers.IO) {
+                ZipFile(tempFile).use { zipFile ->
+                    val order = listOf(
+                        "agency.txt",
+                        "routes.txt",
+                        "trips.txt",
+                        "stops.txt",
+                        "stop_times.txt",
+                        "shapes.txt"
+                    )
 
-            for (fileName in order) {
-                zipFile.getEntry(fileName)?.let { entry ->
-                    zipFile.getInputStream(entry).bufferedReader().use { reader ->
-                        when (fileName) {
-                            "agency.txt" -> importAgencies(reader)
-                            "routes.txt" -> importRoutes(reader)
-                            "trips.txt" -> importTrips(reader)
-                            "stops.txt" -> importStops(reader)
-                            "stop_times.txt" -> importStopTimes(reader)
-                            "shapes.txt" -> importShapes(reader)
+                    for (fileName in order) {
+                        zipFile.getEntry(fileName)?.let { entry ->
+                            zipFile.getInputStream(entry).bufferedReader().use { reader ->
+                                when (fileName) {
+                                    "agency.txt" -> importAgencies(reader)
+                                    "routes.txt" -> importRoutes(reader)
+                                    "trips.txt" -> importTrips(reader)
+                                    "stops.txt" -> importStops(reader)
+                                    "stop_times.txt" -> importStopTimes(reader)
+                                    "shapes.txt" -> importShapes(reader)
+                                }
+                            }
                         }
                     }
                 }
             }
-            zipFile.close()
         } catch (e: Exception) {
             Log.e("GTFSImporter", "Error procesando ZIP: ${e.message}")
             throw e

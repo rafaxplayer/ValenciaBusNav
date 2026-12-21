@@ -55,6 +55,7 @@ import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.MyLocation
 import androidx.compose.material.icons.filled.Navigation
 import androidx.compose.material.icons.filled.Place
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Share
@@ -640,6 +641,29 @@ fun ValenciaBusNavApp() {
                                 }
 
                                 HorizontalDivider(modifier = Modifier.padding(bottom = 16.dp))
+
+                                NavigationDrawerItem(
+                                    label = { Text("Actualizar líneas y paradas") },
+                                    icon = { Icon(Icons.Default.Refresh, contentDescription = null) },
+                                    selected = false,
+                                    onClick = {
+                                        scope.launch { drawerState.close() }
+                                        Toast.makeText(context, "Actualizando líneas y paradas...", Toast.LENGTH_SHORT).show()
+                                        scope.launch(Dispatchers.IO) {
+                                            try {
+                                                GTFSImporter(context).importIfNeeded()
+                                                withContext(Dispatchers.Main) {
+                                                    Toast.makeText(context, "Datos actualizados correctamente", Toast.LENGTH_SHORT).show()
+                                                }
+                                            } catch (e: Exception) {
+                                                withContext(Dispatchers.Main) {
+                                                    Toast.makeText(context, "Error al actualizar: ${e.localizedMessage ?: "Desconocido"}", Toast.LENGTH_SHORT).show()
+                                                }
+                                            }
+                                        }
+                                    },
+                                    modifier = Modifier.padding(vertical = 4.dp)
+                                )
 
                                 NavigationDrawerItem(
                                     label = { Text(stringResource(R.string.share_app)) },
