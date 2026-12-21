@@ -9,8 +9,8 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
-import androidx.datastore.preferences.preferencesDataStore
 import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
@@ -47,8 +47,10 @@ class SettingsManager(private val context: Context) {
     val inboundColorFlow: Flow<Int> =
         context.settingsDataStore.data.map { it[KEY_INBOUND_COLOR] ?: Color(0xFFE91E63).toArgb() }
     val stopSizeFlow: Flow<Float> = context.settingsDataStore.data.map { it[KEY_STOP_SIZE] ?: 24f }
-    val lineWidthFlow: Flow<Float> = context.settingsDataStore.data.map { it[KEY_LINE_WIDTH] ?: 15f }
-    val showArrowsFlow: Flow<Boolean> = context.settingsDataStore.data.map { it[KEY_SHOW_ARROWS] ?: true }
+    val lineWidthFlow: Flow<Float> =
+        context.settingsDataStore.data.map { it[KEY_LINE_WIDTH] ?: 15f }
+    val showArrowsFlow: Flow<Boolean> =
+        context.settingsDataStore.data.map { it[KEY_SHOW_ARROWS] ?: true }
     val showNextStopDetailFlow: Flow<Boolean> =
         context.settingsDataStore.data.map { it[KEY_SHOW_NEXT_STOP_DET] ?: false }
 

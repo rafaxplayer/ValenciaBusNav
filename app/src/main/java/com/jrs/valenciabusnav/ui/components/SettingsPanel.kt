@@ -1,6 +1,5 @@
 package com.jrs.valenciabusnav.ui.components
 
-import android.app.Activity
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -11,7 +10,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -23,7 +21,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.FormatLineSpacing
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Navigation
@@ -80,8 +77,15 @@ fun SettingsPanel(viewModel: BusViewModel) {
         modifier = Modifier
             .fillMaxWidth()
             .height(panelHeight)
-            .background(Color(0xFF0F172A), shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
-            .border(1.dp, Color(0xFF334155), shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
+            .background(
+                Color(0xFF0F172A),
+                shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp)
+            )
+            .border(
+                1.dp,
+                Color(0xFF334155),
+                shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp)
+            )
             .padding(horizontal = 20.dp, vertical = 12.dp)
     ) {
         Box(
@@ -143,7 +147,11 @@ fun SettingsPanel(viewModel: BusViewModel) {
                         modifier = Modifier.fillMaxWidth(),
                         colors = ButtonDefaults.buttonColors(containerColor = ValenciaPrimary)
                     ) {
-                        Text(stringResource(R.string.premium_button_buy), color = Color.White, fontWeight = FontWeight.Bold)
+                        Text(
+                            stringResource(R.string.premium_button_buy),
+                            color = Color.White,
+                            fontWeight = FontWeight.Bold
+                        )
                     }
                     Spacer(Modifier.padding(top = 4.dp))
                     Text(
@@ -218,7 +226,11 @@ fun SettingsPanel(viewModel: BusViewModel) {
                         }
                     )
 
-                    HorizontalDivider(modifier = Modifier.padding(vertical = 16.dp), thickness = 0.5.dp, color = Color(0xFF334155))
+                    HorizontalDivider(
+                        modifier = Modifier.padding(vertical = 16.dp),
+                        thickness = 0.5.dp,
+                        color = Color(0xFF334155)
+                    )
 
                     Text(
                         stringResource(R.string.visual_settings_section),
@@ -379,7 +391,12 @@ fun ColorPickerRow(
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Default.Palette, null, modifier = Modifier.size(20.dp), tint = Color(0xFF94A3B8))
+            Icon(
+                Icons.Default.Palette,
+                null,
+                modifier = Modifier.size(20.dp),
+                tint = Color(0xFF94A3B8)
+            )
             Spacer(Modifier.width(10.dp))
             Text(label, style = MaterialTheme.typography.bodyMedium, color = Color.White)
         }

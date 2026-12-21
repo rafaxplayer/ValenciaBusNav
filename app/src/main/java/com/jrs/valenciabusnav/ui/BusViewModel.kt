@@ -1,8 +1,8 @@
 package com.jrs.valenciabusnav.ui
 
-import android.content.Context
 import android.app.Activity
 import android.app.Application
+import android.content.Context
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.lifecycle.AndroidViewModel
@@ -34,7 +34,6 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 
 enum class TravelDirection { IDA, VUELTA, AMBOS, NINGUNO }
 
@@ -110,9 +109,11 @@ class BusViewModel(application: Application, private val savedStateHandle: Saved
     val showNextStopDetail: StateFlow<Boolean> = settingsManager.showNextStopDetailFlow
         .stateIn(viewModelScope, SharingStarted.Eagerly, false)
 
-    private val prefs = application.getSharedPreferences("app_onboarding_prefs", Context.MODE_PRIVATE)
+    private val prefs =
+        application.getSharedPreferences("app_onboarding_prefs", Context.MODE_PRIVATE)
 
-    private val _hasSeenOnboarding = MutableStateFlow(prefs.getBoolean("has_seen_onboarding", false))
+    private val _hasSeenOnboarding =
+        MutableStateFlow(prefs.getBoolean("has_seen_onboarding", false))
     val hasSeenOnboarding: StateFlow<Boolean> = _hasSeenOnboarding.asStateFlow()
 
     init {

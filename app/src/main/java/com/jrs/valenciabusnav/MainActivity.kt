@@ -18,7 +18,6 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.shrinkVertically
@@ -60,7 +59,6 @@ import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.SyncAlt
-
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -107,7 +105,6 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -120,6 +117,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -139,11 +137,8 @@ import com.google.maps.android.compose.MapProperties
 import com.google.maps.android.compose.MapUiSettings
 import com.google.maps.android.compose.rememberCameraPositionState
 import com.google.maps.android.compose.rememberMarkerState
-import com.jrs.valenciabusnav.R
 import com.jrs.valenciabusnav.data.BillingManager
 import com.jrs.valenciabusnav.data.GTFSImporter
-import com.jrs.valenciabusnav.ui.theme.HubGoldGradient
-import com.jrs.valenciabusnav.ui.theme.HubHeaderGradient
 import com.jrs.valenciabusnav.data.GTFSUpdateWorker
 import com.jrs.valenciabusnav.data.local.RouteEntity
 import com.jrs.valenciabusnav.data.local.StopEntity
@@ -157,8 +152,10 @@ import com.jrs.valenciabusnav.ui.components.NoNetworkFirstLaunchScreen
 import com.jrs.valenciabusnav.ui.components.OnboardingScreen
 import com.jrs.valenciabusnav.ui.components.SettingsPanel
 import com.jrs.valenciabusnav.ui.components.SplashScreen
-import com.jrs.valenciabusnav.ui.theme.ValenciaBusNavTheme
+import com.jrs.valenciabusnav.ui.theme.HubGoldGradient
+import com.jrs.valenciabusnav.ui.theme.HubHeaderGradient
 import com.jrs.valenciabusnav.ui.theme.ValenciaAccentAlert
+import com.jrs.valenciabusnav.ui.theme.ValenciaBusNavTheme
 import com.jrs.valenciabusnav.ui.theme.ValenciaPrimary
 import com.jrs.valenciabusnav.utils.AppUtils
 import kotlinx.coroutines.Dispatchers
@@ -190,7 +187,7 @@ class MainActivity : ComponentActivity() {
 fun ValenciaBusNavApp() {
     val context = LocalContext.current
     val viewModel: BusViewModel = viewModel()
-    
+
     val hasSeenOnboarding by viewModel.hasSeenOnboarding.collectAsState()
     if (!hasSeenOnboarding) {
         OnboardingScreen(onFinish = { viewModel.completeOnboarding() })
@@ -628,7 +625,10 @@ fun ValenciaBusNavApp() {
                                     Spacer(modifier = Modifier.height(4.dp))
                                     val versionName = remember {
                                         try {
-                                            context.packageManager.getPackageInfo(context.packageName, 0).versionName ?: "1.0"
+                                            context.packageManager.getPackageInfo(
+                                                context.packageName,
+                                                0
+                                            ).versionName ?: "1.0"
                                         } catch (_: Exception) {
                                             "1.0"
                                         }
@@ -644,20 +644,37 @@ fun ValenciaBusNavApp() {
 
                                 NavigationDrawerItem(
                                     label = { Text("Actualizar líneas y paradas") },
-                                    icon = { Icon(Icons.Default.Refresh, contentDescription = null) },
+                                    icon = {
+                                        Icon(
+                                            Icons.Default.Refresh,
+                                            contentDescription = null
+                                        )
+                                    },
                                     selected = false,
                                     onClick = {
                                         scope.launch { drawerState.close() }
-                                        Toast.makeText(context, "Actualizando líneas y paradas...", Toast.LENGTH_SHORT).show()
+                                        Toast.makeText(
+                                            context,
+                                            "Actualizando líneas y paradas...",
+                                            Toast.LENGTH_SHORT
+                                        ).show()
                                         scope.launch(Dispatchers.IO) {
                                             try {
                                                 GTFSImporter(context).importIfNeeded()
                                                 withContext(Dispatchers.Main) {
-                                                    Toast.makeText(context, "Datos actualizados correctamente", Toast.LENGTH_SHORT).show()
+                                                    Toast.makeText(
+                                                        context,
+                                                        "Datos actualizados correctamente",
+                                                        Toast.LENGTH_SHORT
+                                                    ).show()
                                                 }
                                             } catch (e: Exception) {
                                                 withContext(Dispatchers.Main) {
-                                                    Toast.makeText(context, "Error al actualizar: ${e.localizedMessage ?: "Desconocido"}", Toast.LENGTH_SHORT).show()
+                                                    Toast.makeText(
+                                                        context,
+                                                        "Error al actualizar: ${e.localizedMessage ?: "Desconocido"}",
+                                                        Toast.LENGTH_SHORT
+                                                    ).show()
                                                 }
                                             }
                                         }
@@ -700,11 +717,11 @@ fun ValenciaBusNavApp() {
 
                                 if (BillingManager.SUBSCRIPTIONS_ENABLED) {
                                     NavigationDrawerItem(
-                                        label = { 
+                                        label = {
                                             Text(
                                                 if (isSubscribed) stringResource(R.string.premium_button_manage)
                                                 else stringResource(R.string.premium_dialog_title)
-                                            ) 
+                                            )
                                         },
                                         icon = {
                                             Icon(

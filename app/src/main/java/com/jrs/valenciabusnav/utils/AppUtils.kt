@@ -1,5 +1,6 @@
 package com.jrs.valenciabusnav.utils
 
+
 import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
@@ -9,20 +10,16 @@ import android.net.NetworkCapabilities
 import android.net.Uri
 import android.util.Log
 import android.widget.Toast
-import androidx.compose.ui.graphics.Color
-
-
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.model.LatLng
 import com.google.maps.android.compose.CameraPositionState
-import com.jrs.valenciabusnav.data.local.RouteEntity
-import com.jrs.valenciabusnav.data.local.StopEntity
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
-import java.io.File
 
 object AppUtils {
+
+    // ValenciaBusNav - EMT Valencia Driver Assistant Utilities
 
     fun findActivity(context: Context): Activity? {
         var ctx = context
@@ -97,7 +94,6 @@ object AppUtils {
             ).show()
         }
     }
-
 
 
     fun formatHeadsign(text: String?): String? {
